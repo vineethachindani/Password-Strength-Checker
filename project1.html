@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .strength-bar {
+            width: 300px;
+            height: 10px;
+            background: #ddd;
+            margin-top: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: 0.3s;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .valid {
+            color: green;
+        }
+
+        .invalid {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Password Strength Checker</h2>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <div class="strength-bar">
+        <div class="strength-fill" id="strengthFill"></div>
+    </div>
+
+    <div class="feedback" id="strengthText"></div>
+
+    <ul>
+        <li id="length" class="invalid">At least 8 characters</li>
+        <li id="upper" class="invalid">Contains uppercase letter</li>
+        <li id="lower" class="invalid">Contains lowercase letter</li>
+        <li id="number" class="invalid">Contains number</li>
+        <li id="special" class="invalid">Contains special character</li>
+    </ul>
+
+    <script>
+        const passwordInput = document.getElementById("password");
+
+        passwordInput.addEventListener("input", function () {
+            const password = this.value;
+
+            const rules = {
+                length: /.{8,}/,
+                upper: /[A-Z]/,
+                lower: /[a-z]/,
+                number: /[0-9]/,
+                special: /[!@#$%^&*(),.?":{}|<>]/
+            };
+
+            let score = 0;
+
+            for (let key in rules) {
+                const element = document.getElementById(key);
+
+                if (rules[key].test(password)) {
+                    element.classList.remove("invalid");
+                    element.classList.add("valid");
+                    score++;
+                } else {
+                    element.classList.remove("valid");
+                    element.classList.add("invalid");
+                }
+            }
+
+            const strengthFill = document.getElementById("strengthFill");
+            const strengthText = document.getElementById("strengthText");
+
+            const percentage = (score / 5) * 100;
+            strengthFill.style.width = percentage + "%";
+
+            if (score <= 2) {
+                strengthFill.style.background = "red";
+                strengthText.textContent = "Weak";
+            } else if (score <= 4) {
+                strengthFill.style.background = "orange";
+                strengthText.textContent = "Medium";
+            } else {
+                strengthFill.style.background = "green";
+                strengthText.textContent = "Strong";
+            }
+        });
+    </script>
+
+</body>
+</html>
